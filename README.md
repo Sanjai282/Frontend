@@ -15,3 +15,9 @@ The React Compiler is not enabled on this template because of its impact on dev 
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
 # Frontend
+
+## Backend API configuration
+
+The frontend uses `VITE_API_URL` as the base URL for its backend API, including the `/api` prefix (for example, `https://your-backend.example.com/api`). If unset, it uses `http://localhost:5050/api` in local development and `https://backend-m8n2.onrender.com/api` in production.
+
+To use a different backend, set `VITE_API_URL` in the project's environment variables. The backend must be publicly reachable and allow requests from the frontend's origin via CORS.

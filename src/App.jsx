@@ -1,11 +1,17 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import './App.css'
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5050/api'
+const API_URL = import.meta.env.VITE_API_URL?.replace(/\/+$/, '') || (
+  import.meta.env.DEV ? 'http://localhost:5050/api' : 'https://backend-m8n2.onrender.com/api'
+)
 const TOKEN_KEY = 'leave_token'
 const USER_KEY = 'leave_user'
 
 async function api(path, options = {}) {
+  if (!API_URL) {
+    throw new Error('Backend API is not configured. Set VITE_API_URL in the project environment and redeploy.')
+  }
+
   const token = localStorage.getItem(TOKEN_KEY)
   const response = await fetch(`${API_URL}${path}`, {
     ...options,
